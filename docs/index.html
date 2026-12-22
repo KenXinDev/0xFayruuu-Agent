@@ -6,9 +6,10 @@
   <title>0xFayruuu Agent - Agentic Coding for VS Code</title>
   <meta name="description" content="Autonomous coding assistant VS Code extension with 9router support, MCP protocol, browser debugging, and antislop skill system.">
   <link rel="icon" href="https://kenxindev.github.io/0xFayruuu-Agent/media/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-    
     :root {
       --black: #1a1a1a;
       --white: #ffffff;
@@ -120,6 +121,20 @@
       margin-bottom: 24px;
       box-shadow: var(--shadow-sm);
     }
+    .release-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      border: 3px solid var(--black);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .release-badge i { margin-right: 6px; }
     
     h1 {
       font-size: clamp(42px, 8vw, 72px);
@@ -185,7 +200,16 @@
       color: var(--black);
     }
     
-    .btn-icon { font-size: 20px; }
+    .btn-icon {
+      font-size: 20px;
+    }
+    .btn i {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .btn .fa-download { color: var(--black); }
+    .btn .fa-github { color: var(--black); }
+    .btn-secondary .fa-download { color: var(--black); }
     
     /* Stats */
     .stats {
@@ -397,6 +421,16 @@
       margin-top: 16px;
       opacity: 0.7;
     }
+    .release-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--black);
+    }
+    .release-info i { color: var(--yellow); }
     
     /* Footer */
     footer {
@@ -564,11 +598,11 @@
         <p>Autonomous coding assistant with 9router support, MCP protocol, browser debugging, and antislop skill system. No vendor lock-in, no subscription.</p>
         <div class="btn-group">
           <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-primary" download>
-            <span class="btn-icon">⬇️</span>
+            <i class="fa-solid fa-download"></i>
             Download VSIX
           </a>
           <a href="https://github.com/KenXinDev/0xFayruuu-Agent" class="btn btn-secondary" target="_blank">
-            <span class="btn-icon">📂</span>
+            <i class="fa-brands fa-github"></i>
             View Source
           </a>
         </div>
@@ -658,7 +692,7 @@
         </div>
         <div class="btn-group">
           <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-primary" download>
-            <span class="btn-icon">⬇️</span>
+            <i class="fa-solid fa-download"></i>
             Download Latest Version
           </a>
         </div>
@@ -771,11 +805,11 @@
         <p>Download the latest version and start building with your AI coding partner.</p>
         <div class="btn-group">
           <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-secondary" download>
-            <span class="btn-icon">⬇️</span>
-            Download router-agent-0.3.0.vsix
+            <i class="fa-solid fa-download"></i>
+            Download Latest VSIX
           </a>
         </div>
-        <div class="version-info">Version 0.3.0 • 55.91 KB • Released Dec 2024</div>
+        <div class="release-info"><i class="fa-solid fa-calendar-days"></i> December 2026</div>
       </div>
     </section>
   </main>

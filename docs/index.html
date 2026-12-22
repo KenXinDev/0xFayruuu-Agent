@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0xFayruuu Agent - Agentic Coding for VS Code</title>
+  <meta name="description" content="Autonomous coding assistant VS Code extension with 9router support, MCP protocol, browser debugging, and antislop skill system.">
+  <link rel="icon" href="https://kenxindev.github.io/0xFayruuu-Agent/media/icon.svg" type="image/svg+xml">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    
+    :root {
+      --black: #1a1a1a;
+      --white: #ffffff;
+      --yellow: #ffe566;
+      --pink: #ff6b9d;
+      --blue: #4ecdc4;
+      --purple: #a855f7;
+      --orange: #ff8c42;
+      --green: #7dd87d;
+      --shadow: 6px 6px 0 rgba(0,0,0,1);
+      --shadow-sm: 4px 4px 0 rgba(0,0,0,1);
+      --shadow-hover: 8px 8px 0 rgba(0,0,0,1);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255,229,102,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(78,205,196,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255,107,157,0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 3px solid var(--black);
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--black);
+    }
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      border: 3px solid var(--black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    nav { display: flex; gap: 16px; align-items: center; }
+    
+    nav a {
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    
+    nav a:hover {
+      border-color: var(--black);
+      background: var(--yellow);
+    }
+    
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    h1 {
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    
+    h1 span {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+    
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      border: 3px solid var(--black);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+    }
+    
+    .btn-secondary {
+      background: var(--white);
+      color: var(--black);
+    }
+    
+    .btn-icon { font-size: 20px; }
+    
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 40px 0;
+    }
+    
+    .stat {
+      background: var(--white);
+      border: 3px solid var(--black);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Features */
+    .features {
+      padding: 60px 0;
+    }
+    
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    
+    .feature {
+      background: var(--white);
+      border: 3px solid var(--black);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+    
+    .feature:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow);
+    }
+    
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border: 3px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    
+    .feature:nth-child(1) .feature-icon { background: var(--yellow); }
+    .feature:nth-child(2) .feature-icon { background: var(--pink); }
+    .feature:nth-child(3) .feature-icon { background: var(--blue); }
+    .feature:nth-child(4) .feature-icon { background: var(--purple); }
+    .feature:nth-child(5) .feature-icon { background: var(--orange); }
+    .feature:nth-child(6) .feature-icon { background: var(--green); }
+    
+    .feature h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .feature p {
+      color: #555;
+      font-size: 15px;
+    }
+    
+    /* Install */
+    .install {
+      padding: 60px 0;
+      background: var(--black);
+      color: var(--white);
+      margin: 40px 0;
+    }
+    
+    .install .section-title { color: var(--white); }
+    
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .step {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.2);
+      padding: 24px;
+      position: relative;
+    }
+    
+    .step-number {
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: var(--yellow);
+      color: var(--black);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid var(--black);
+    }
+    
+    .step h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
+    
+    .step p {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+    }
+    
+    .code-block {
+      background: rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,255,255,0.1);
+      padding: 16px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    
+    /* Comparison Table */
+    .comparison {
+      padding: 60px 0;
+    }
+    
+    .comparison table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 3px solid var(--black);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      font-size: 14px;
+    }
+    
+    .comparison th, .comparison td {
+      border: 2px solid var(--black);
+      padding: 14px 16px;
+      text-align: left;
+    }
+    
+    .comparison th {
+      background: var(--yellow);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+    
+    .comparison tr:nth-child(even) td { background: #f8f8f8; }
+    .comparison td:first-child { font-weight: 600; }
+    
+    .check { color: var(--green); font-weight: 700; }
+    .cross { color: #ccc; }
+    
+    /* Download */
+    .download {
+      padding: 60px 0;
+      text-align: center;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      border-top: 3px solid var(--black);
+      border-bottom: 3px solid var(--black);
+    }
+    
+    .download h2 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+    
+    .download p {
+      font-size: 18px;
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+    
+    .version-info {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      margin-top: 16px;
+      opacity: 0.7;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 3px solid var(--black);
+      text-align: center;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover { text-decoration: underline; }
+    
+    .copyright {
+      color: #666;
+      font-size: 14px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; gap: 16px; }
+      .hero { padding: 50px 0 40px; }
+      h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+      .btn { padding: 14px 24px; font-size: 14px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .comparison { overflow-x: auto; }
+      .comparison table { min-width: 600px; font-size: 12px; }
+    }
+    
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float { animation: float 3s ease-in-out infinite; }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">⚡</div>
+        0xFayruuu Agent
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#comparison">Compare</a>
+        <a href="https://github.com/KenXinDev/0xFayruuu-Agent" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Open Source • VS Code Extension</div>
+        <h1>Agentic Coding<br><span>Made Simple</span></h1>
+        <p>Autonomous coding assistant with 9router support, MCP protocol, browser debugging, and antislop skill system. No vendor lock-in, no subscription.</p>
+        <div class="btn-group">
+          <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-primary" download>
+            <span class="btn-icon">⬇️</span>
+            Download VSIX
+          </a>
+          <a href="https://github.com/KenXinDev/0xFayruuu-Agent" class="btn btn-secondary" target="_blank">
+            <span class="btn-icon">📂</span>
+            View Source
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">7+</div>
+          <div class="stat-label">Built-in Skills</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">25</div>
+          <div class="stat-label">Max Agent Steps</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">55KB</div>
+          <div class="stat-label">Extension Size</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Open Source</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <h2 class="section-title">Packed with Features</h2>
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-icon">🤖</div>
+            <h3>Autonomous Agent Loop</h3>
+            <p>Multi-step tool execution with automatic checkpointing and rollback. Reads, edits, and verifies code autonomously.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🔌</div>
+            <h3>MCP Protocol Support</h3>
+            <p>Connect to any Model Context Protocol server. Extend capabilities with filesystem, GitHub, database integrations.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌐</div>
+            <h3>Browser CDP Debugging</h3>
+            <p>Headless Chrome automation via Chrome DevTools Protocol. DOM inspection, JS evaluation, network capture.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🧠</div>
+            <h3>Skill System</h3>
+            <p>7+ built-in skills including antislop rules. Auto-discover project-specific skills from workspace directories.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>9router Compatible</h3>
+            <p>Works with 9router or any OpenAI-compatible endpoint. No vendor lock-in, use any LLM provider.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🎨</div>
+            <h3>Theme Toggle</h3>
+            <p>Switch between VS Code default and Aurora theme. Clean UI with approval workflows for safe operations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <div class="container">
+        <h2 class="section-title">Quick Installation</h2>
+        <div class="install-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>Download VSIX</h4>
+            <p>Click the download button above to get the latest extension package.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>Install in VS Code</h4>
+            <p>Open Extensions panel → Click "..." → Install from VSIX</p>
+            <div class="code-block">code --install-extension router-agent-0.3.0.vsix</div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>Configure & Run</h4>
+            <p>Set your 9router endpoint and API key. Open the chat and start coding.</p>
+            <div class="code-block">Base URL: http://localhost:20128/v1</div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-primary" download>
+            <span class="btn-icon">⬇️</span>
+            Download Latest Version
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison" id="comparison">
+      <div class="container">
+        <h2 class="section-title">Feature Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>router-agent</th>
+              <th>Cline</th>
+              <th>Roo-Cline</th>
+              <th>Windsurf</th>
+              <th>Cursor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Autonomous Loop</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>OpenAI API Compatible</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>9router Support</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>MCP Protocol</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Browser CDP Debug</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Skill System</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Workspace Rules</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Antislop Built-in</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Post-Edit Verify</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+            <tr>
+              <td>Free & Open Source</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="download">
+      <div class="container">
+        <h2>Ready to Code Smarter?</h2>
+        <p>Download the latest version and start building with your AI coding partner.</p>
+        <div class="btn-group">
+          <a href="https://kenxindev.github.io/0xFayruuu-Agent/router-agent-0.3.0.vsix" class="btn btn-secondary" download>
+            <span class="btn-icon">⬇️</span>
+            Download router-agent-0.3.0.vsix
+          </a>
+        </div>
+        <div class="version-info">Version 0.3.0 • 55.91 KB • Released Dec 2024</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/KenXinDev/0xFayruuu-Agent" target="_blank">
+          <span>📂</span> GitHub Repository
+        </a>
+        <a href="https://github.com/KenXinDev/0xFayruuu-Agent/issues" target="_blank">
+          <span>🐛</span> Report Issue
+        </a>
+        <a href="https://github.com/KenXinDev/0xFayruuu-Agent/blob/main/README.md" target="_blank">
+          <span>📖</span> Documentation
+        </a>
+        <a href="https://github.com/snomiao/9router" target="_blank">
+          <span>⚡</span> 9router
+        </a>
+      </div>
+      <p class="copyright">MIT License • Built with ⚡ by KenXinDev</p>
+    </div>
+  </footer>
+</body>
+</html>

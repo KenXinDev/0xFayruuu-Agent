@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0xFayruuu Agent — VS Code Extension</title>
+  <meta name="description" content="Agentic coding assistant untuk VS Code dengan 9router/OpenAI-compatible support. Fitur autonomous tool execution, MCP protocol, browser debugging via CDP.">
+  <style>
+    :root {
+      --neon-yellow: #ffff00;
+      --hot-pink: #ff007f;
+      --neon-green: #00ff00;
+      --neon-blue: #00ffff;
+      --neon-red: #ff0000;
+      --neon-purple: #bf00ff;
+      --dark: #0a0a0a;
+      --bg: #111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: #fff;
+      line-height: 1.5;
+      padding: 2rem;
+    }
+    h1, h2, h3 { margin: 0 0 1rem 0; text-transform: uppercase; }
+    a { color: var(--neon-blue); text-decoration: none; }
+    a:hover { color: var(--neon-yellow); text-decoration: underline; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .neon-border {
+      border: 3px solid var(--neon-yellow);
+      box-shadow: 5px 5px 0px var(--neon-pink);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      background: #1a1a1a;
+      position: relative;
+    }
+    .neon-border::before {
+      content: "";
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; bottom: -5px;
+      border: 1px solid var(--neon-blue);
+      pointer-events: none;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--neon-green);
+      text-shadow: 3px 3px 0 var(--neon-purple);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #ddd;
+      margin: 0;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--neon-purple);
+      color: #fff;
+      padding: 1rem 2rem;
+      font-size: 1.25rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 4px solid var(--neon-green);
+      box-shadow: 8px 8px 0 var(--neon-red);
+      margin-top: 1.5rem;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 10px 10px 0 var(--neon-red);
+    }
+    .btn:active {
+      transform: translate(0, 0);
+      box-shadow: 4px 4px 0 var(--neon-red);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .feature-card {
+      border: 3px solid var(--neon-blue);
+      box-shadow: 4px 4px 0 var(--neon-yellow);
+      padding: 1.25rem;
+      background: #161616;
+    }
+    .feature-card h3 { color: var(--neon-pink); margin-bottom: 0.5rem; }
+    .feature-card ul { margin: 0; padding-left: 1.25rem; }
+    .feature-card li { margin-bottom: 0.25rem; }
+    .section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      border: 3px solid var(--neon-green);
+      box-shadow: 5px 5px 0 var(--neon-yellow);
+      background: #131313;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--neon-yellow);
+      color: #000;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin: 0 0.25rem;
+      text-transform: uppercase;
+      border: 2px solid #000;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .neon-border, .section { padding: 1rem; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="neon-border">
+      <div class="hero">
+        <h1>0xFayruuu Agent</h1>
+        <p>Agentic coding assistant untuk VS Code — <span class="badge">v0.3.0</span></p>
+        <p style="margin-top: 1rem; color: var(--neon-blue);">
+          Connect ke 9router / OpenAI-compatible endpoint, tanpa login.
+        </p>
+        <a href="https://github.com/yourusername/router-agent/releases/download/v0.3.0/router-agent-0.3.0.vsix" class="btn" download>
+          Download .vsix
+        </a>
+      </div>
+
+      <div class="section">
+        <h2>Fitur</h2>
+        <ul>
+          <li><strong>Agent Loop Multi-Step:</strong> hingga 25 langkah per request</li>
+          <li><strong>Streaming Real-Time:</strong> respons live, tidak menunggu selesai</li>
+          <li><strong>Persistensi Chat:</strong> history tersimpan per workspace</li>
+          <li><strong>Checkpoint & Rollback:</strong> semua edit tersimpan, bisa kembalikan 1 klik</li>
+          <li><strong>Browser Debugging:</strong> Chrome DevTools Protocol (CDP)</li>
+          <li><strong>MCP Support:</strong> Model Context Protocol (stdio servers)</li>
+          <li><strong>Antislop Built-in:</strong> YAGNI, lazy coding, minimal abstraksi</li>
+        </ul>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <h3>🛠️ Tools</h3>
+          <ul>
+            <li>Read / Write / Replace file</li>
+            <li>Grep / Glob search</li>
+            <li>Shell command execution</li>
+            <li>Browser CDP debugging</li>
+            <li>Verification after edit</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🧠 Skill System</h3>
+          <ul>
+            <li>Antislop (core + code)</li>
+            <li>Agent workflow</li>
+            <li>Safe edit</li>
+            <li>Workspace rules</li>
+            <li>Task tracking</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>⚙️ Setup</h3>
+          <ul>
+            <li>Start 9router (default: localhost:20128)</li>
+            <li>Set API Key via Command Palette</li>
+            <li>Pilih model/combo di settings</li>
+            <li>Buka view "0xFayruuu Agent"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Install</h2>
+        <ol>
+          <li>Download <code>router-agent-0.3.0.vsix</code> di bawah</li>
+          <li>VS Code → Extensions → ⋯ → <strong>Install from VSIX...</strong></li>
+          <li>Pilih file <code>.vsix</code> yang di-download</li>
+          <li>Start 9router: <code>npx 9router</code></li>
+          <li>Buka view "0xFayruuu Agent" di Activity Bar</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h2>Link</h2>
+        <p><a href="https://github.com/yourusername/router-agent">GitHub Repository</a> — <a href="https://github.com/yourusername/router-agent/releases">Releases</a></p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>MIT License — <a href="https://github.com/yourusername/router-agent/blob/main/LICENSE">License</a></p>
+      <p>Tags: vscode-extension, ai-agent, coding-assistant, 9router, mcp-protocol</p>
+    </div>
+  </div>
+
+  <script>
+    // Track download clicks (optional, basic GA-style tracking placeholder)
+    document.querySelectorAll('a[download]').forEach(link => {
+      link.addEventListener('click', () => {
+        // window.analytics?.track('download', { version: '0.3.0' });
+      });
+    });
+  </script>
+</body>
+</html>

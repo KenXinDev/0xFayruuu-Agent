@@ -1,0 +1,104 @@
+{
+  "name": "router-agent",
+  "displayName": "0xFayruuu Agent",
+  "description": "Agentic coding chat for VS Code that talks to a 9router (OpenAI-compatible) endpoint. Features browser debugging via Chrome DevTools Protocol.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Debugging"
+  ],
+  "activationEvents": [
+    "onView:routerAgent.chat",
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "dependencies": {
+    "ws": "^8.18.0",
+    "antislop-ai": "^4.1.4"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "routerAgent",
+          "title": "0xFayruuu Agent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "routerAgent": [
+        {
+          "id": "routerAgent.chat",
+          "name": "Agent",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "routerAgent.setApiKey",
+        "title": "0xFayruuu Agent: Set API Key"
+      },
+      {
+        "command": "routerAgent.newChat",
+        "title": "0xFayruuu Agent: New Chat"
+      },
+      {
+        "command": "routerAgent.focus",
+        "title": "0xFayruuu Agent: Open Chat"
+      }
+    ],
+    "configuration": {
+      "title": "0xFayruuu Agent",
+      "properties": {
+        "routerAgent.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:20128/v1",
+          "description": "Base URL endpoint 9router (OpenAI-compatible, berakhiran /v1)."
+        },
+        "routerAgent.model": {
+          "type": "string",
+          "default": "",
+          "description": "Nama model / combo di 9router (mis. 'cc/claude-sonnet-4' atau nama combo kamu)."
+        },
+        "routerAgent.maxSteps": {
+          "type": "number",
+          "default": 25,
+          "description": "Maksimum langkah tool-call per permintaan."
+        },
+        "routerAgent.autoApproveEdits": {
+          "type": "boolean",
+          "default": false,
+          "description": "Terapkan edit file otomatis tanpa konfirmasi diff."
+        },
+        "routerAgent.autoApproveCommands": {
+          "type": "boolean",
+          "default": false,
+          "description": "Jalankan terminal command otomatis tanpa konfirmasi. HATI-HATI."
+        },
+        "routerAgent.autoPilot": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mode autopilot: setujui edit file dan command otomatis. Berisiko; aktifkan hanya pada workspace tepercaya."
+        },
+        "routerAgent.extraSystemPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Instruksi tambahan untuk system prompt."
+        },
+        "routerAgent.mcpServers": {
+          "type": "object",
+          "default": {},
+          "description": "Daftar MCP server stdio: { \"nama\": { \"command\": \"npx\", \"args\": [...], \"env\": {} } }."
+        }
+      }
+    }
+  },
+  "devDependencies": {}
+}

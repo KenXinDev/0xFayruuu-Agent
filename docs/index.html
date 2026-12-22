@@ -431,20 +431,59 @@
     
     /* Responsive */
     @media (max-width: 768px) {
+      .container { padding: 0 16px; }
       .header-inner { flex-direction: column; gap: 16px; }
-      .hero { padding: 50px 0 40px; }
-      h1 { font-size: 36px; }
-      .hero p { font-size: 16px; }
-      .btn { padding: 14px 24px; font-size: 14px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .comparison { overflow-x: auto; }
-      .comparison table { min-width: 600px; font-size: 12px; }
+      .hero { padding: 40px 0 30px; }
+      h1 { font-size: 28px; }
+      .hero p { font-size: 14px; }
+      .btn { padding: 12px 20px; font-size: 14px; width: 100%; max-width: 320px; justify-content: center; }
+      .stats { grid-template-columns: 1fr; gap: 16px; }
+      .stat-value { font-size: 28px; }
+      .stat-label { font-size: 12px; }
+      .features-grid { grid-template-columns: 1fr; gap: 16px; }
+      .feature { padding: 20px; }
+      .feature h3 { font-size: 16px; }
+      .feature p { font-size: 13px; }
+      .section-title { font-size: 24px; }
+      .install-steps { grid-template-columns: 1fr; gap: 16px; }
+      .step-number { font-size: 12px; width: 24px; height: 24px; top: -12px; left: 16px; }
+      .step h4 { font-size: 16px; }
+      .step p { font-size: 13px; }
+      .code-block { font-size: 11px; padding: 12px 14px; }
+      .comparison table { min-width: 100%; font-size: 11px; }
+      .comparison th, .comparison td { padding: 10px 6px; }
+      .comparison th { font-size: 10px; }
+      .download h2 { font-size: 24px; }
+      .download p { font-size: 14px; }
+      footer { padding: 30px 0; }
     }
     @media (max-width: 480px) {
       .container { padding: 0 12px; }
-      .comparison table { min-width: 500px; font-size: 11px; }
-      .comparison th, .comparison td { padding: 10px 8px; }
-      .comparison th { font-size: 10px; }
+      .hero { padding: 30px 0 20px; }
+      h1 { font-size: 24px; }
+      .badge { font-size: 11px; padding: 4px 12px; }
+      .btn { padding: 10px 16px; font-size: 12px; }
+      .stats { gap: 12px; }
+      .stat { padding: 16px; }
+      .feature { padding: 16px; }
+      .feature-icon { width: 44px; height: 44px; font-size: 22px; margin-bottom: 12px; }
+      .feature h3 { font-size: 14px; }
+      .feature p { font-size: 12px; }
+      .section-title { font-size: 20px; margin-bottom: 24px; }
+      .install { padding: 40px 0; }
+      .step { padding: 16px; }
+      .step-number { top: -10px; left: 12px; }
+      .step h4 { font-size: 14px; }
+      .step p { font-size: 12px; }
+      .code-block { font-size: 10px; }
+      .comparison table { font-size: 10px; }
+      .comparison th, .comparison td { padding: 8px 4px; }
+      .comparison th { font-size: 9px; }
+      .download h2 { font-size: 20px; }
+      .download p { font-size: 13px; }
+      .footer-links { gap: 16px; }
+      .footer-links a { font-size: 12px; }
+      .copyright { font-size: 12px; }
     }
     
     /* Animations */
